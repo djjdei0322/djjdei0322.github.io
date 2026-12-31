@@ -413,7 +413,6 @@
     ui.showNoteBox = false;
     saveState();
     renderCurrentView();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function toggleBookmark(qid) {
