@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上刷題系統整合首頁｜伺服器架設・AI Agent 規劃師・Workflow ERP</title>
+  <meta name="description" content="整合伺服器架設（100 題）、CERPS A059 AI Agent 規劃師（174 題）與 Workflow ERP 配銷模組（271 題）三大線上刷題系統，一站切換練習並即時掌握各科刷題進度。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2B70D'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='24' fill='%232E220F'%3E題庫%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+  <div class="hub-shell">
+    <!-- Top Header -->
+    <header class="hub-header" role="banner">
+      <div class="hub-header-inner">
+        <a href="./index.html" class="hub-brand" aria-label="線上刷題系統整合首頁">
+          <span class="hub-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="m9 9.5 2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="hub-brand-text">
+            <strong>刷題系統整合首頁</strong>
+            <small>Quiz Hub · 3 套題庫 · 545 題</small>
+          </span>
+        </a>
+
+        <div class="hub-header-actions">
+          <div class="hub-quick-pill" id="header-progress-pill" title="跨題庫總刷題進度">
+            <span id="header-answered">0 / 545</span>
+            <span class="pill-sep">·</span>
+            <span id="header-pct">0%</span>
+          </div>
+          <button type="button" id="hub-theme-btn" class="icon-btn" title="切換淺色／深色主題" aria-label="切換淺色或深色主題">
+            <svg id="hub-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="hub-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="hub-main" role="main">
+      <!-- Hero & Aggregated Stats -->
+      <section class="hero-banner" aria-label="總覽">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">PERSONAL STUDY PORTAL</span>
+            <h1>選擇科目，立即開始刷題</h1>
+            <p class="hero-desc">
+              將所有線上刷題系統整合在同一個入口。點選下方任一張題庫卡片即可進入專屬練習介面，每個題庫的作答進度、錯題本與收藏皆獨立保存於瀏覽器本機，並即時同步顯示於此頁。
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="全站累計數據">
+            <div class="stat-box">
+              <span class="stat-label">收錄總題數</span>
+              <strong class="stat-value" id="stat-total-q">545</strong>
+              <span class="stat-sub">3 套完整題庫</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">累計已刷題數</span>
+              <strong class="stat-value" id="stat-total-answered">0</strong>
+              <span class="stat-sub" id="stat-total-pct">整體覆蓋 0%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">待複習錯題</span>
+              <strong class="stat-value stat-value--wrong" id="stat-total-wrong">0</strong>
+              <span class="stat-sub">跨科目自動彙整</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">已收藏重點</span>
+              <strong class="stat-value stat-value--star" id="stat-total-bookmarks">0</strong>
+              <span class="stat-sub">隨時快速回顧</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-progress-wrap">
+          <div class="hero-progress-meta">
+            <span>全題庫整體完成度</span>
+            <span class="mono" id="hero-progress-label">0 / 545 題（0%）</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hero-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Cards Section -->
+      <section class="portal-section" aria-label="刷題系統列表">
+        <div class="section-head">
+          <div>
+            <h2>刷題系統入口</h2>
+            <p class="section-sub">點擊任一卡片前往對應題庫網站，隨時可透過頂部「整合首頁」返回切換</p>
+          </div>
+          <span class="section-count mono">3 QUIZZES</span>
+        </div>
+
+        <div class="quiz-grid" id="quiz-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hub-footer" role="contentinfo">
+      <div class="hub-footer-inner">
+        <p>線上刷題系統整合首頁 · 伺服器架設（Server Build）· AI Agent 規劃師（A059）· Workflow ERP 配銷模組</p>
+        <p class="footer-note">所有作答進度、錯題本、收藏與個人筆記皆儲存於您的瀏覽器本機空間（localStorage），不傳送至任何伺服器。</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
